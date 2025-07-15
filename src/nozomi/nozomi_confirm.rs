@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use tokio::time::sleep;
 
 use crate::{
-    HEALTH_CHECK_SEC, NOZOMI_MIN_TIP, NOZOMI_REGIONS, NOZOMI_TIP_RAW, NozomiEndpoint,
+    HEALTH_CHECK_SEC, NOZOMI_MIN_TIP, NOZOMI_REGIONS, NOZOMI_TIP, NozomiEndpoint,
     NozomiRegionsType, PING_DURATION_SEC, Tips, ping_all, ping_one,
 };
 
@@ -135,7 +135,7 @@ impl Nozomi {
 
         let relayer_fee = tip_config.tip_sol_amount.max(NOZOMI_MIN_TIP); // use `.max()` for clarity
 
-        let recipient = Pubkey::from_str_const(NOZOMI_TIP_RAW[tip_config.tip_addr_idx as usize]);
+        let recipient = Pubkey::from_str_const(NOZOMI_TIP[tip_config.tip_addr_idx as usize]);
         let transfer_ix = system_instruction::transfer(
             &tip_config.payer,
             &recipient,
