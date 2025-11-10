@@ -260,4 +260,4 @@ PRs are welcome! Please open issues for feature requests or bug reports.
 
 ## 📜 License
 
-MIT © @vvizardev
+MIT © @heaven9099
